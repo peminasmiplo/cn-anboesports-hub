@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>安博电竞 · 简明指南与知识库入口</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #f7f4ef;
+            font-family: 'Segoe UI', 'Noto Sans SC', system-ui, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+            color: #2e2b28;
+            line-height: 1.7;
+            padding: 40px 20px 60px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .page {
+            max-width: 960px;
+            margin: 0 auto;
+            width: 100%;
+            background: #fcfaf7;
+            border-radius: 28px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04), 0 2px 8px rgba(0, 0, 0, 0.02);
+            padding: 48px 40px 56px;
+        }
+        @media (max-width: 640px) {
+            body {
+                padding: 20px 12px 40px;
+            }
+            .page {
+                padding: 32px 20px 40px;
+                border-radius: 20px;
+            }
+        }
+
+        /* 目录感布局 */
+        .toc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px 28px;
+            margin: 32px 0 28px;
+        }
+        @media (max-width: 600px) {
+            .toc-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+        }
+        .toc-item {
+            background: #f5f2ec;
+            border-radius: 16px;
+            padding: 18px 22px;
+            border: 1px solid #e9e3da;
+            transition: background 0.2s;
+        }
+        .toc-item:hover {
+            background: #efeae1;
+        }
+        .toc-item h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            margin-bottom: 6px;
+            color: #3d3833;
+        }
+        .toc-item p {
+            font-size: 0.94rem;
+            color: #5d554e;
+            margin: 0;
+        }
+        .toc-item a {
+            color: #7d6b56;
+            text-decoration: none;
+            border-bottom: 1px dotted #c7bcaa;
+        }
+        .toc-item a:hover {
+            color: #4e3f32;
+            border-bottom-color: #4e3f32;
+        }
+
+        /* 说明区 / 文章排版 */
+        .intro-block {
+            margin: 12px 0 20px;
+            padding: 8px 0;
+        }
+        .intro-block h2 {
+            font-size: 1.7rem;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            color: #2e2b28;
+            margin-bottom: 12px;
+            border-left: 5px solid #b9aa96;
+            padding-left: 20px;
+        }
+        .intro-block p {
+            margin-bottom: 1.1em;
+            font-size: 1.02rem;
+        }
+
+        /* 提示框 */
+        .callout {
+            background: #f0ece4;
+            border-left: 6px solid #ccbca8;
+            padding: 20px 24px;
+            border-radius: 0 16px 16px 0;
+            margin: 28px 0 24px;
+            font-size: 0.98rem;
+            color: #3a342e;
+        }
+        .callout strong {
+            color: #4d3f31;
+            font-weight: 600;
+        }
+        .callout a {
+            color: #6d5b47;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-thickness: 1px;
+        }
+        .callout a:hover {
+            color: #2e241c;
+        }
+
+        /* 相关信息区 */
+        .info-section {
+            margin: 36px 0 16px;
+            border-top: 1px solid #e5ddd2;
+            padding-top: 28px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px 32px;
+        }
+        .info-card {
+            flex: 1 1 180px;
+            min-width: 140px;
+            background: #f8f5ef;
+            padding: 16px 18px;
+            border-radius: 14px;
+        }
+        .info-card h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #4f453b;
+            margin-bottom: 6px;
+            letter-spacing: 0.03em;
+        }
+        .info-card p, .info-card ul {
+            font-size: 0.92rem;
+            color: #5c5249;
+            margin: 0;
+            list-style: none;
+            padding: 0;
+        }
+        .info-card li {
+            padding: 3px 0;
+            border-bottom: 1px dotted #e0d8cb;
+        }
+        .info-card li:last-child {
+            border-bottom: none;
+        }
+
+        /* FAQ摘要 */
+        .faq-mini {
+            background: #f1ede6;
+            border-radius: 18px;
+            padding: 22px 26px;
+            margin: 32px 0 10px;
+        }
+        .faq-mini h3 {
+            font-size: 1.15rem;
+            font-weight: 500;
+            margin-bottom: 14px;
+            color: #3b332c;
+        }
+        .faq-item {
+            padding: 8px 0;
+            border-bottom: 1px dashed #dbd2c6;
+        }
+        .faq-item:last-child {
+            border: none;
+        }
+        .faq-q {
+            font-weight: 500;
+            color: #4c4138;
+        }
+        .faq-a {
+            color: #5f554b;
+            margin-top: 2px;
+        }
+
+        /* 内联链接自然嵌入 */
+        .inline-link {
+            color: #7a664f;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-thickness: 1px;
+        }
+        .inline-link:hover {
+            color: #3b2d20;
+        }
+
+        .footer-note {
+            margin-top: 40px;
+            font-size: 0.85rem;
+            color: #8a7e72;
+            text-align: center;
+            border-top: 1px solid #e7dfd4;
+            padding-top: 24px;
+            letter-spacing: 0.01em;
+        }
+
+        /* 引用块样式 */
+        blockquote {
+            margin: 24px 0 20px;
+            padding: 14px 24px;
+            background: #f3efe8;
+            border-radius: 12px;
+            font-style: normal;
+            color: #4d443b;
+            border: 1px solid #e1d8cb;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.01);
+        }
+        blockquote p {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- hero / 标题区 -->
+    <div style="margin-bottom: 8px;">
+        <h1 style="font-size: 2.2rem; font-weight: 500; letter-spacing: -0.02em; color: #2b2722; line-height: 1.2;">
+            安博电竞 · 知识库
+        </h1>
+        <p style="font-size: 1.1rem; color: #6b6056; margin-top: 6px;">
+            从简明指南到访问提醒，一个更安心的起点
+        </p>
+    </div>
+
+    <!-- 目录感布局：四个入口卡片 -->
+    <div class="toc-grid">
+        <div class="toc-item">
+            <h3>📋 快速入门</h3>
+            <p>平台结构、注册与基础设置<br><a href="https://cn-anboesports.com">安博电竞</a> 新手指南</p>
+        </div>
+        <div class="toc-item">
+            <h3>⚙️ 功能说明</h3>
+            <p>赛事浏览、数据查询与个人中心<br>了解各项模块用途</p>
+        </div>
+        <div class="toc-item">
+            <h3>🔐 安全提醒</h3>
+            <p>账号保护、网络环境与官方渠道<br>访问注意事项</p>
+        </div>
+        <div class="toc-item">
+            <h3>🧩 常见问题</h3>
+            <p>登录、加载、信息更新等<br>快速排查思路</p>
+        </div>
+    </div>
+
+    <!-- 说明区 -->
+    <div class="intro-block">
+        <h2>关于这个页面</h2>
+        <p>
+            这里不是官方首页的复刻，而是一个围绕 <strong>安博电竞</strong> 整理的知识库式入口。你可以把它看作一张折叠的桌面地图：上面标注了主要区域、常用工具，以及出发前需要留意的几件事。如果你正在寻找更完整的平台信息，可以直接前往 <a href="https://cn-anboesports.com" class="inline-link">安博电竞</a> 浏览全部内容。
+        </p>
+        <p>
+            在信息繁杂的体育赛事环境中，一个清晰、克制的索引常常比漫无目的的浏览更有效率。这个页面尝试用目录感布局把要点组织起来，同时加入一些来自使用场景的提醒和摘要。内容不求面面俱到，但求实用、可靠。
+        </p>
+    </div>
+
+    <!-- 引用块 / 提示区 -->
+    <blockquote>
+        <p>📌 <strong>访问提醒</strong> · 请确认你连接的是官方网络，浏览器地址栏显示为 <code>https://cn-anboesports.com</code>。任何要求提供密码或验证码的第三方页面均与本站无关。保持警惕，善用收藏夹。</p>
+    </blockquote>
+
+    <!-- 提示框风格 -->
+    <div class="callout">
+        <strong>💡 使用小贴士</strong><br>
+        如果你是通过搜索引擎或社交分享链接到达这里，建议直接键入 <a href="https://cn-anboesports.com">安博电竞</a> 的完整域名进行核对。部分仿冒页面会使用相似的文字或图标，但网址无法伪造。将官网加入浏览器书签，能节省今后查找的时间。
+    </div>
+
+    <!-- 相关信息区：三个小卡片 -->
+    <div class="info-section">
+        <div class="info-card">
+            <h4>🕒 更新节奏</h4>
+            <p>赛事数据与公告每日同步，高峰时段可能稍有延迟。如遇信息不一致，以官方页面为准。</p>
+        </div>
+        <div class="info-card">
+            <h4>🌐 环境要求</h4>
+            <ul>
+                <li>建议使用 Chrome / Edge / Safari 最新版本</li>
+                <li>启用 JavaScript 与 Cookie</li>
+                <li>部分功能需要稳定的互联网连接</li>
+            </ul>
+        </div>
+        <div class="info-card">
+            <h4>📁 相关资源</h4>
+            <ul>
+                <li>帮助中心 · 操作文档</li>
+                <li>赛事规则与常见术语</li>
+                <li>账号安全指南</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <div class="faq-mini">
+        <h3>❓ 快速问答</h3>
+        <div class="faq-item">
+            <div class="faq-q">Q: 为什么我访问时页面加载较慢？</div>
+            <div class="faq-a">A: 可先检查本地网络，或尝试切换 DNS。部分网络环境可能需要对 <strong>安博电竞</strong> 的域名做额外解析，稍等片刻或刷新页面即可。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">Q: 如何确认我使用的是最新版本？</div>
+            <div class="faq-a">A: 直接通过 <a href="https://cn-anboesports.com" class="inline-link">安博电竞</a> 进入，页面底部通常显示版本编号或更新日期。第三方聚合站点可能不是实时内容。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">Q: 我可以在移动设备上正常使用吗？</div>
+            <div class="faq-a">A: 可以。界面针对手机与平板做了响应式适配，核心功能均可触控操作。如果遇到布局错位，可尝试横竖屏切换或更新浏览器。</div>
+        </div>
+    </div>
+
+    <!-- 结尾自然说明 -->
+    <div style="margin: 28px 0 10px; font-size: 0.95rem; color: #5a4f44; background: #f7f3ec; padding: 16px 22px; border-radius: 16px;">
+        <p style="margin: 0;">
+            📖 本知识库入口保持独立，不追踪用户，不收集任何信息。它的存在只是为了在你需要的时候，提供一个结构化的参考起点。如果你觉得有帮助，不妨把 <a href="https://cn-anboesports.com" class="inline-link">安博电竞</a> 加入书签，以备后续随时查阅。
+        </p>
+    </div>
+
+    <div class="footer-note">
+        安博电竞 · 知识库入口 · 内容仅供参考
+    </div>
+
+</div>
+</body>
+</html>
